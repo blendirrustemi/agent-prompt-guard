@@ -47,7 +47,7 @@ docker compose --env-file .env -f backend/compose.yaml up --build -d --wait
 
 Open <http://127.0.0.1:5050>. This starts Flask, the intake consumer, P7 router, P8 aggregation worker, P9/P10
 burst worker, P6 drift monitor, agent worker, Kafka 3.9.1 in KRaft mode, and PostgreSQL 16. A one-shot initialization
-service creates the tables and four topics before Flask and the workers start. Re-running startup
+service creates the tables and three topics before Flask and the workers start. Re-running startup
 preserves existing records and messages.
 
 The shared image now includes CPU inference dependencies matching the saved Batch 2/3 artifacts and River for P5,
@@ -154,7 +154,6 @@ has not stored the acknowledged prompt yet; transient database read failures rem
 |---|---|
 | `prompts_raw` | Raw inputs consumed by the intake worker |
 | `prompts_allowed` | Allowed-prompt publisher from P7 and the Compose agent worker |
-| `prompts_labels` | Reserved for reviewed/evaluation labels |
 | `throttle_decisions` | P10 rate-limiter decision per raw prompt, consumed by P7 (see [Decision routing and attack aggregation](#decision-routing-and-attack-aggregation-p7p8)) |
 
 Each topic starts with one partition and replication factor one. Automatic topic
